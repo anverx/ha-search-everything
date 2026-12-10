@@ -69,4 +69,4 @@ Settings → Devices & services → Search Everything for HA → **Configure**:
 
 ## Credits
 
-Full-text search by [MiniSearch](https://github.com/lucaong/minisearch) (MIT), bundled.
+Full-text search by [MiniSearch](https://github.com/lucaong/minisearch) (MIT), bundled; its licence is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
