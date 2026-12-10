@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Search Everything for HA",
+        "description": "Adds a search box to the top bar of every page, a /search page and a keyboard shortcut. Searching happens in your browser, through your own login."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Search Everything is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Search Everything",
+        "data": {
+          "top_bar": "Search box in the top bar of every page",
+          "shortcut": "Keyboard shortcut (one key, empty to turn it off)"
+        },
+        "data_description": {
+          "top_bar": "Off: only the /search page and the shortcut.",
+          "shortcut": "Focuses the top-bar box, or opens /search where there is none. Ignored while typing in a field."
+        }
+      }
+    }
+  }
+}
