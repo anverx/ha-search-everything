@@ -32,9 +32,19 @@ them.
 
 ## Install
 
-From the **Marketplace** (Settings → Marketplace) once it is listed there. Until then, manually:
-copy `custom_components/search_everything` into your `config/custom_components/`, restart Home
-Assistant, then **Settings → Devices & services → Add integration → Search Everything for HA**.
+Until it is listed in the **Marketplace** catalog, add it as a custom repository:
+
+1. **Settings → Marketplace → ⋮ → Custom repositories**: add
+   `https://github.com/anverx/ha-search-everything`, type **Integration**. (Adding custom
+   repositories needs the Marketplace connected to GitHub; it asks.)
+2. Open **Search Everything for HA**, **Install**, and restart Home Assistant when asked.
+3. **Settings → Devices & services → Add integration → Search Everything for HA.**
+
+The icon shows only after installing: before that, the Marketplace takes icons from the brands
+site, which carries only catalog entries.
+
+Manual install: copy `custom_components/search_everything` into your `config/custom_components/`,
+restart, then step 3.
 
 <!-- ha-marketplace:exclude-start -->
 Releases: https://github.com/anverx/ha-search-everything/releases

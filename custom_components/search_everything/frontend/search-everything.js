@@ -598,6 +598,16 @@ function currentPanel() {
   return [...(resolver?.children || [])].find((p) => p.offsetParent !== null || p.getClientRects().length) || resolver?.lastElementChild || null;
 }
 
+// In tabbed pages the toolbar-icon slot sits in a block <div> that shrinks when the tabs are
+// wide (Settings > Integrations: 4 tabs), so the box and the page's own menu button wrapped onto
+// two lines and the box was pushed above the top edge. Lay it out as one row that doesn't shrink;
+// the tab bar (flex: 1) gives way instead.
+function keepOnOneLine(bar) {
+  const tabs = bar.tagName === 'HASS-TABS-SUBPAGE' ? bar : bar.shadowRoot?.querySelector('hass-tabs-subpage');
+  const holder = tabs?.shadowRoot?.querySelector('#toolbar-icon');
+  if (holder) Object.assign(holder.style, { display: 'flex', alignItems: 'center', flexShrink: '0' });
+}
+
 function injectBox() {
   if (!SETTINGS.top_bar) return;
   if (currentBox?.isConnected && currentBox.getBoundingClientRect().width > 0) return;
@@ -621,6 +631,7 @@ function injectBox() {
       box.setAttribute('slot', slot);
       bar.insertBefore(box, bar.querySelector(`:scope > [slot="${slot}"]`));
     }
+    keepOnOneLine(bar);
   }
   currentBox = box;
 }
